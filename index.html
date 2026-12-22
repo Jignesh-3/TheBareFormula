@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>THE BARE FORMULA™ — Clean Formulas, Honest Results</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="bg-white text-[#111111] antialiased selection:bg-black selection:text-white">
+
+  <!-- ==================== INTERACTIVE LOADER ==================== -->
+  <div id="interactiveLoader" class="loader-overlay" aria-label="Interactive Product Intro">
+    <!-- Top Brand Logo + Skip Button -->
+    <div class="loader-topbar">
+      <img src="logo.jpeg" alt="THE BARE FORMULA" class="loader-logo" />
+      <button id="skipLoaderBtn" class="skip-btn" type="button">Skip intro →</button>
+    </div>
+
+    <!-- Center Stage -->
+    <div class="loader-stage">
+      <!-- Tube Container (sliced into body + cap) -->
+      <div id="tubeWrapper" class="tube-wrapper">
+        <!-- Upper Tube Body -->
+        <div class="tube-body-layer">
+          <img src="product.png" alt="Tan Reset & Brightening Face Wash" class="tube-img" />
+        </div>
+
+        <!-- Nozzle Tip (revealed when cap opens) -->
+        <div class="tube-nozzle" aria-hidden="true"></div>
+
+        <!-- Oozing Formula Drop -->
+        <div id="formulaDrop" class="formula-drop" aria-hidden="true"></div>
+
+        <!-- Lower Black Flip Cap (clickable in Step 1) -->
+        <button id="capBtn" class="tube-cap-layer" type="button" aria-label="Press cap to open">
+          <img src="product.png" alt="" class="tube-img" />
+          <span class="hotspot-ring" id="capHotspot"></span>
+        </button>
+
+        <!-- Squeeze Hotspot (clickable in Step 2) -->
+        <button id="squeezeBtn" class="squeeze-hitbox hidden" type="button" aria-label="Press to ooze out the formula">
+          <span class="hotspot-ring hotspot-ring--squeeze"></span>
+        </button>
+      </div>
+
+      <!-- Dynamic Step Prompts -->
+      <div id="loaderPrompt" class="loader-prompt">
+        <span class="prompt-step">01 / 02</span>
+        <p class="prompt-text">Press on the cap to open the website</p>
+      </div>
+    </div>
+
+    <!-- Fullscreen Liquid Splash Reveal -->
+    <div id="splashOverlay" class="splash-overlay" aria-hidden="true">
+      <div class="splash-blob"></div>
+    </div>
+  </div>
+
+  <!-- ==================== ANNOUNCEMENT BAR ==================== -->
+  <div class="bg-[#0a0a0a] text-white text-[11px] tracking-[0.18em] uppercase text-center py-2.5 px-4">
+    Clean Formulas, Honest Results &nbsp;·&nbsp; Free Shipping on Orders Above ₹499 &nbsp;·&nbsp; Also on Amazon, Flipkart &amp; Meesho
+  </div>
+
+  <!-- ==================== HEADER / NAVBAR ==================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-neutral-200">
+    <div class="max-w-7xl mx-auto px-5 md:px-10 h-16 md:h-20 flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-3">
+        <span class="font-display font-bold tracking-[0.14em] text-sm md:text-base uppercase">
+          THE BARE FORMULA<sup class="text-[9px] ml-0.5">™</sup>
+        </span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-8 text-xs tracking-[0.14em] uppercase font-medium text-neutral-600">
+        <a href="#bestseller" class="hover:text-black transition">Featured</a>
+        <a href="#shop" class="hover:text-black transition">Shop</a>
+        <a href="#actives" class="hover:text-black transition">Ingredients</a>
+        <a href="admin.html" class="hover:text-black transition border-b border-neutral-300 pb-0.5">Admin Suite ↗</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <button id="replayLoaderBtn" class="hidden sm:inline-flex text-[11px] tracking-[0.12em] uppercase text-neutral-500 hover:text-black transition">
+          Replay Intro
+        </button>
+        <button id="openCartBtn" class="relative inline-flex items-center gap-2 bg-black text-white px-4 py-2 text-xs tracking-[0.14em] uppercase font-medium hover:bg-neutral-800 transition">
+          <span>Bag</span>
+          <span id="cartCount" class="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full bg-white text-black text-[10px] font-bold">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <main id="top">
+    <section class="relative overflow-hidden border-b border-neutral-200">
+      <div class="max-w-7xl mx-auto px-5 md:px-10 py-14 md:py-24 grid md:grid-cols-2 gap-12 items-center">
+        <div>
+          <p class="text-[11px] tracking-[0.22em] uppercase text-neutral-500 mb-4">Official D2C Flagship Store</p>
+          <h1 class="font-display text-4xl sm:text-5xl md:text-6xl font-semibold tracking-tight leading-[1.06] mb-6">
+            Clean Formulas.<br />Honest Results.
+          </h1>
+          <p class="text-neutral-600 text-base md:text-lg leading-relaxed max-w-md mb-8">
+            Targeted clinical skincare crafted for Indian skin tones and climates. Powered by transparent actives—zero fillers, zero noise.
+          </p>
+          <div class="flex flex-wrap items-center gap-4">
+            <a href="#shop" class="inline-flex items-center justify-center bg-black text-white px-7 py-3.5 text-xs tracking-[0.16em] uppercase font-medium hover:bg-neutral-800 transition">
+              Shop Collection
+            </a>
+            <a href="admin.html" class="inline-flex items-center justify-center border border-black text-black px-7 py-3.5 text-xs tracking-[0.16em] uppercase font-medium hover:bg-black hover:text-white transition">
+              Open Admin Demo
+            </a>
+          </div>
+          <div class="mt-10 pt-6 border-t border-neutral-200 flex flex-wrap items-center gap-6 text-[11px] tracking-[0.15em] uppercase text-neutral-500">
+            <span>Trusted On:</span>
+            <a href="https://www.amazon.in/dp/B0HBKDFSK9?lv=shuf&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJzcnRjBmFwcF9pZA85MzY2MTk3NDMzOTI0NTkAAafdKdSU9nE3mwWaNgi7yxa7Vvo6ZBemNFD8-acwDqJo6Cv8b2nDYKoz8RScHA_aem_NNg3eaS63lFdlxtAX-cY-Q&utm_medium=social&language=en-IN&social_share=cm_sw_r_ud_dp_2QGPWR2CDY64X60B0SXV&utm_content=link_in_bio&utm_source=ig&channelId=704&ref_=cm_sw_r_ud_dp_2QGPWR2CDY64X60B0SXV&plpRedirect=mhFallback&th=1" target="_blank" rel="noopener noreferrer" class="text-black font-semibold hover:underline underline-offset-4 transition">Amazon ↗</a>
+            <a href="https://www.flipkart.com/bare-formula-tan-reset-brightening-kojic-acid-niacinamide-aha-helps-reduce-tan-brightens-dull-skin-gently-exfoliates-all-types-face-wash/p/itme2f5505ba7657?pid=FCWHPZ7BGUAVYJNZ&lid=LSTFCWHPZ7BGUAVYJNZAKQO2K&marketplace=FLIPKART&q=the%20bare%20formula%20face%20wash&store=g9b/ema/5la/jav&ctx=eyJkZWxpdmVyZWRCeSI6IiIsImRpc3BsYXlQcmljZSI6IjMyNiJ9&fm=eyJ3dHAiOiJwcm9kdWN0Q2FyZExpc3QiLCJwcnB0Ijoic3AiLCJtaWQiOiJQUk9EVUNUIn0&_appId=CL&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJzcnRjBmFwcF9pZA85MzY2MTk3NDMzOTI0NTkAAaeNkdASr-P_gv6AlvzwcoPkQhZKrfazym894hAhzQ_xkX0U11YE4qOk3uJeqg_aem_wVMU6709omaM75s9DOBp0Q" target="_blank" rel="noopener noreferrer" class="text-black font-semibold hover:underline underline-offset-4 transition">Flipkart ↗</a>
+            <a href="https://www.meesho.com/s/p/hl1lmu?utm_source=si&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJzcnRjBmFwcF9pZA85MzY2MTk3NDMzOTI0NTkAAaft9BA-qwshoo-Rw40RpwFpDYz7ap4a7Ovkc8Lr8eHZSLmvLzEamBb8YnSvdQ_aem_mamA30gSwiSXXDoc02gzBw" target="_blank" rel="noopener noreferrer" class="text-black font-semibold hover:underline underline-offset-4 transition">Meesho ↗</a>
+          </div>
+        </div>
+
+        <div class="relative flex items-center justify-center bg-[#f6f6f6] p-8 md:p-14 border border-neutral-200">
+          <img src="product.jpeg" alt="Tan Reset & Brightening Face Wash" class="hero-float max-h-[420px] w-auto object-contain mix-blend-multiply" />
+          <div class="absolute bottom-5 left-5 bg-white border border-neutral-200 px-4 py-2.5 text-left">
+            <p class="text-[10px] tracking-[0.16em] uppercase text-neutral-500">Hero SKU · 100 ml</p>
+            <p class="text-xs font-semibold tracking-wide">Tan Reset &amp; Brightening Face Wash</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MARQUEE TICKER ==================== -->
+    <div class="marquee-wrap bg-[#0a0a0a] text-white border-b border-neutral-800 overflow-hidden py-3">
+        <div class="marquee-track">
+            <span>Niacinamide</span><span class="dot">·</span>
+            <span>Kojic Acid</span><span class="dot">·</span>
+            <span>AHA Complex</span><span class="dot">·</span>
+            <span>Zero Fillers</span><span class="dot">·</span>
+            <span>Dermatologist Inspired</span><span class="dot">·</span>
+            <span>All Skin Types</span><span class="dot">·</span>
+            <span>Niacinamide</span><span class="dot">·</span>
+            <span>Kojic Acid</span><span class="dot">·</span>
+            <span>AHA Complex</span><span class="dot">·</span>
+            <span>Zero Fillers</span><span class="dot">·</span>
+            <span>Dermatologist Inspired</span><span class="dot">·</span>
+            <span>All Skin Types</span><span class="dot">·</span>
+        </div>
+    </div>
+
+    <!-- ==================== ACTIVES BAR ==================== -->
+    <section id="actives" class="reveal bg-[#0a0a0a] text-white border-b border-neutral-800">
+      <div class="max-w-7xl mx-auto px-5 md:px-10 py-10 grid grid-cols-2 md:grid-cols-4 gap-8">
+        <div>
+          <p class="text-xs tracking-[0.18em] uppercase text-neutral-400 mb-1">Active 01</p>
+          <p class="font-display text-lg font-medium">Niacinamide</p>
+        </div>
+        <div>
+          <p class="text-xs tracking-[0.18em] uppercase text-neutral-400 mb-1">Active 02</p>
+          <p class="font-display text-lg font-medium">Kojic Acid</p>
+        </div>
+        <div>
+          <p class="text-xs tracking-[0.18em] uppercase text-neutral-400 mb-1">Active 03</p>
+          <p class="font-display text-lg font-medium">AHA Complex</p>
+        </div>
+        <div>
+          <p class="text-xs tracking-[0.18em] uppercase text-neutral-400 mb-1">Suitability</p>
+          <p class="font-display text-lg font-medium">All Skin Types</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SHOP GRID (LIVE FROM LOCALSTORAGE) ==================== -->
+    <section id="shop" class="reveal max-w-7xl mx-auto px-5 md:px-10 py-16 md:py-24">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div>
+          <p class="text-[11px] tracking-[0.2em] uppercase text-neutral-500 mb-2">Formulated Catalogue</p>
+          <h2 class="font-display text-3xl md:text-4xl font-semibold tracking-tight">Shop All Products</h2>
+        </div>
+        <div id="categoryFilters" class="flex flex-wrap gap-2">
+          <!-- Rendered by app.js -->
+        </div>
+      </div>
+
+      <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Rendered dynamically from localStorage by app.js -->
+      </div>
+    </section>
+
+    <!-- ==================== TESTIMONIALS ==================== -->
+    <section id="testimonials" class="border-t border-neutral-200 bg-[#fafafa]">
+      <div class="max-w-7xl mx-auto px-5 md:px-10 py-16 md:py-24">
+        <div class="text-center max-w-xl mx-auto mb-12">
+          <p class="text-[11px] tracking-[0.22em] uppercase text-neutral-500 mb-2">Testimonials</p>
+          <h2 class="font-display text-3xl md:text-4xl font-semibold tracking-tight mb-3">
+            What Our Customers Say
+          </h2>
+          <p class="text-sm text-neutral-600">
+            Real reviews from people using clean, honest actives every day.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <article class="bg-white border border-neutral-200 p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-0.5 text-black text-sm mb-4" aria-label="5 out of 5 stars">
+                ★★★★★
+              </div>
+              <p class="text-sm text-neutral-700 leading-relaxed mb-6">
+                "Noticed a visible reduction in tan after two weeks of daily use. Doesn't leave my skin tight or dry at all."
+              </p>
+            </div>
+            <div class="pt-4 border-t border-neutral-100 flex items-center gap-3">
+              <span class="w-9 h-9 rounded-full bg-black text-white text-xs font-semibold flex items-center justify-center">P</span>
+              <div>
+                <p class="text-xs font-semibold">Priya Sharma</p>
+                <p class="text-[11px] text-neutral-500">Mumbai</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="bg-white border border-neutral-200 p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-0.5 text-black text-sm mb-4" aria-label="5 out of 5 stars">
+                ★★★★★
+              </div>
+              <p class="text-sm text-neutral-700 leading-relaxed mb-6">
+                "Finally a minimalist cleanser that actually lists Niacinamide and Kojic Acid cleanly. Packaging feels super premium."
+              </p>
+            </div>
+            <div class="pt-4 border-t border-neutral-100 flex items-center gap-3">
+              <span class="w-9 h-9 rounded-full bg-black text-white text-xs font-semibold flex items-center justify-center">A</span>
+              <div>
+                <p class="text-xs font-semibold">Ananya Iyer</p>
+                <p class="text-[11px] text-neutral-500">Bengaluru</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="bg-white border border-neutral-200 p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-0.5 text-black text-sm mb-4" aria-label="4 out of 5 stars">
+                ★★★★<span class="text-neutral-300">★</span>
+              </div>
+              <p class="text-sm text-neutral-700 leading-relaxed mb-6">
+                "Ordered from their marketplace listing first—glad they're launching a direct store. Skin feels brighter and balanced."
+              </p>
+            </div>
+            <div class="pt-4 border-t border-neutral-100 flex items-center gap-3">
+              <span class="w-9 h-9 rounded-full bg-black text-white text-xs font-semibold flex items-center justify-center">R</span>
+              <div>
+                <p class="text-xs font-semibold">Rohan Deshmukh</p>
+                <p class="text-[11px] text-neutral-500">Pune</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== WATCH & SHOP REELS ==================== -->
+    <section id="reels" class="border-t border-neutral-200 bg-white">
+      <div class="max-w-7xl mx-auto px-5 md:px-10 py-16 md:py-24">
+        <div class="text-center max-w-xl mx-auto mb-12">
+          <p class="text-[11px] tracking-[0.22em] uppercase text-neutral-500 mb-2">Watch &amp; Shop</p>
+          <h2 class="font-display text-3xl md:text-4xl font-semibold tracking-tight mb-3">
+            Formulas in Motion
+          </h2>
+          <p class="text-sm text-neutral-600">
+            Texture checks, daily routines, and real results — tap Buy Now under any reel to add straight to bag.
+          </p>
+        </div>
+
+        <div id="reelsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Rendered dynamically from localStorage (tbf_reels) by app.js -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-[#0a0a0a] text-white border-t border-neutral-800">
+    <div class="max-w-7xl mx-auto px-5 md:px-10 py-14 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+      <div>
+        <img src="logo.jpeg" alt="THE BARE FORMULA" class="h-14 w-auto object-contain mb-3" />
+        <p class="text-xs text-neutral-400 tracking-wide">Official D2C Flagship Prototype · Built for live demo.</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-6 text-xs tracking-[0.14em] uppercase text-neutral-400">
+        <a href="#shop" class="hover:text-white transition">Shop</a>
+        <a href="admin.html" class="hover:text-white transition">Admin Suite</a>
+        <span>© 2026 The Bare Formula</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== QUICK VIEW MODAL ==================== -->
+  <div id="quickViewModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+    <div class="bg-white w-full max-w-2xl border border-neutral-200 relative overflow-hidden grid sm:grid-cols-2">
+      <button id="closeQuickView" class="absolute top-3 right-3 w-8 h-8 flex items-center justify-center border border-neutral-200 bg-white text-black hover:bg-black hover:text-white transition z-10" aria-label="Close">✕</button>
+      <div class="bg-[#f6f6f6] p-8 flex items-center justify-center">
+        <img id="qvImage" src="" alt="" class="max-h-72 object-contain mix-blend-multiply" />
+      </div>
+      <div class="p-6 md:p-8 flex flex-col justify-between">
+        <div>
+          <p id="qvCategory" class="text-[10px] tracking-[0.18em] uppercase text-neutral-500 mb-2"></p>
+          <h3 id="qvName" class="font-display text-xl font-semibold mb-2"></h3>
+          <p id="qvPrice" class="text-lg font-medium mb-4"></p>
+          <p id="qvDesc" class="text-sm text-neutral-600 leading-relaxed mb-6"></p>
+        </div>
+        <button id="qvAddBtn" class="w-full bg-black text-white py-3.5 text-xs tracking-[0.16em] uppercase font-medium hover:bg-neutral-800 transition">
+          Add to Bag
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SLIDE-OUT CART DRAWER ==================== -->
+  <div id="cartOverlay" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-xs"></div>
+  <aside id="cartDrawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-white border-l border-neutral-200 translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="px-6 h-16 border-b border-neutral-200 flex items-center justify-between">
+      <h2 class="font-display text-sm tracking-[0.18em] uppercase font-semibold">Your Bag</h2>
+      <button id="closeCartBtn" class="w-8 h-8 flex items-center justify-center hover:bg-neutral-100 transition" aria-label="Close bag">✕</button>
+    </div>
+
+    <div id="cartItems" class="flex-1 overflow-y-auto p-6 space-y-4">
+      <!-- Rendered by app.js -->
+    </div>
+
+    <div class="p-6 border-t border-neutral-200 bg-[#fafafa]">
+      <div class="flex items-center justify-between text-sm mb-4">
+        <span class="text-neutral-600">Subtotal</span>
+        <span id="cartSubtotal" class="font-semibold text-base">₹0</span>
+      </div>
+      <button id="checkoutBtn" class="w-full bg-black text-white py-3.5 text-xs tracking-[0.16em] uppercase font-medium hover:bg-neutral-800 transition">
+        Proceed to Checkout (Demo)
+      </button>
+      <p class="text-[10px] text-neutral-400 text-center mt-2.5 tracking-wide">Razorpay / UPI gateway integrates here in Phase 2.</p>
+    </div>
+  </aside>
+
+  <!-- ==================== FLOATING INSTAGRAM BUTTON ==================== -->
+  <!-- ==================== FLOATING INSTAGRAM BUTTON ==================== -->
+  <a
+    href="https://instagram.com/thebareformula"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Follow THE BARE FORMULA on Instagram"
+    class="fixed bottom-6 right-6 z-40 w-14 h-14 rounded-full bg-black text-white border border-white/20 shadow-2xl flex items-center justify-center hover:scale-105 hover:bg-neutral-800 transition"
+  >
+    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+      <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+      <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+    </svg>
+  </a>
+
+  <script src="app.js"></script>
+</body>
+</html>

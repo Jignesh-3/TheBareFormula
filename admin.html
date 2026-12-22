@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Suite — THE BARE FORMULA™</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif; }
+    .font-display { font-family: "Space Grotesk", "Inter", sans-serif; }
+  </style>
+</head>
+<body class="bg-[#f5f5f5] text-[#111111] antialiased min-h-screen flex flex-col">
+
+  <!-- ==================== TOP BAR ==================== -->
+  <header class="bg-[#0a0a0a] text-white border-b border-neutral-800 sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-5 md:px-10 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-4">
+        <img src="logo.jpeg" alt="THE BARE FORMULA" class="h-8 w-auto object-contain rounded-sm" />
+        <span class="hidden sm:inline-block text-[10px] tracking-[0.2em] uppercase text-neutral-400 border-l border-neutral-700 pl-4">
+          Admin Suite · Demo
+        </span>
+      </div>
+      <div class="flex items-center gap-3">
+        <button id="resetDemoBtn" type="button" class="text-[11px] tracking-[0.14em] uppercase text-neutral-400 hover:text-white border border-neutral-700 px-3 py-1.5 transition">
+          Reset Defaults
+        </button>
+        <a href="index.html?from=admin" class="bg-white text-black px-4 py-1.5 text-[11px] tracking-[0.14em] uppercase font-semibold hover:bg-neutral-200 transition">
+          View Storefront ↗
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl w-full mx-auto px-5 md:px-10 py-8 md:py-12 flex-1 space-y-8">
+
+    <!-- ==================== PAGE HEADER ==================== -->
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+      <div>
+        <p class="text-[11px] tracking-[0.2em] uppercase text-neutral-500 mb-1">D2C Control Center</p>
+        <h1 class="font-display text-3xl font-semibold tracking-tight">Catalog &amp; Inventory</h1>
+      </div>
+      <p class="text-xs text-neutral-500">
+        Changes save to <code class="bg-white border border-neutral-200 px-1.5 py-0.5 text-black">localStorage</code> and sync live with <strong class="text-black">index.html</strong>.
+      </p>
+    </div>
+
+    <!-- ==================== KPI STRIP ==================== -->
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="bg-white border border-neutral-200 p-5">
+        <p class="text-[10px] tracking-[0.18em] uppercase text-neutral-500 mb-2">Active SKUs</p>
+        <p id="kpiSkus" class="font-display text-3xl font-semibold">0</p>
+      </div>
+      <div class="bg-white border border-neutral-200 p-5">
+        <p class="text-[10px] tracking-[0.18em] uppercase text-neutral-500 mb-2">Total Stock Units</p>
+        <p id="kpiStock" class="font-display text-3xl font-semibold">0</p>
+      </div>
+      <div class="bg-white border border-neutral-200 p-5">
+        <p class="text-[10px] tracking-[0.18em] uppercase text-neutral-500 mb-2">Est. D2C Revenue (30d)</p>
+        <p class="font-display text-3xl font-semibold">₹1.84L</p>
+      </div>
+      <div class="bg-[#0a0a0a] text-white border border-neutral-800 p-5">
+        <p class="text-[10px] tracking-[0.18em] uppercase text-neutral-400 mb-2">Channel Split</p>
+        <p class="font-display text-sm font-medium leading-snug">42% Amazon · 26% Flipkart<br />18% Meesho · <span class="text-white underline">14% D2C</span></p>
+      </div>
+    </section>
+
+    <!-- ==================== FORM + TABLE GRID ==================== -->
+    <section class="grid lg:grid-cols-12 gap-8 items-start">
+
+      <!-- ADD / EDIT PRODUCT FORM -->
+      <div class="lg:col-span-4 bg-white border border-neutral-200 p-6">
+        <div class="flex items-center justify-between mb-5">
+          <h2 id="formTitle" class="font-display text-lg font-semibold">Add New Product</h2>
+          <button id="cancelEditBtn" type="button" class="hidden text-[11px] uppercase tracking-[0.12em] text-neutral-500 hover:text-black underline">
+            Cancel
+          </button>
+        </div>
+
+        <form id="productForm" class="space-y-4">
+          <input type="hidden" id="editId" value="" />
+
+          <div>
+            <label for="prodName" class="block text-[11px] tracking-[0.12em] uppercase text-neutral-600 mb-1.5">Product Name *</label>
+            <input id="prodName" type="text" required placeholder="e.g. Vitamin C Glow Drops" class="w-full border border-neutral-300 px-3 py-2 text-sm focus:outline-none focus:border-black" />
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="prodCategory" class="block text-[11px] tracking-[0.12em] uppercase text-neutral-600 mb-1.5">Category *</label>
+              <select id="prodCategory" class="w-full border border-neutral-300 px-3 py-2 text-sm bg-white focus:outline-none focus:border-black">
+                <option value="Cleansers">Cleansers</option>
+                <option value="Serums">Serums</option>
+                <option value="Moisturizers">Moisturizers</option>
+                <option value="Sunscreen">Sunscreen</option>
+                <option value="Combos">Combos</option>
+              </select>
+            </div>
+            <div>
+              <label for="prodVolume" class="block text-[11px] tracking-[0.12em] uppercase text-neutral-600 mb-1.5">Volume</label>
+              <input id="prodVolume" type="text" placeholder="100 ml" class="w-full border border-neutral-300 px-3 py-2 text-sm focus:outline-none focus:border-black" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-3">
+            <div>
+              <label for="prodPrice" class="block text-[11px] tracking-[0.12em] uppercase text-neutral-600 mb-1.5">Price (₹) *</label>
+              <input id="prodPrice" type="number" min="1" required placeholder="399" class="w-full border border-neutral-300 px-3 py-2 text-sm focus:outline-none focus:border-black" />
+            </div>
+            <div>
+              <label for="prodMrp" class="block text-[11px] tracking-[0.12em] uppercase text-neutral-600 mb-1.5">MRP (₹)</label>
+              <input id="prodMrp" type="number" min="1" placeholder="499" class="w-full border border-neutral-300 px-3 py-2 text-sm focus:outline-none focus:border-black" />
+            </div>
+            <div>
+              <label for="prodStock" class="block text-[11px] tracking-[0.12em] uppercase text-neutral-600 mb-1.5">Stock</label>
+              <input id="prodStock" type="number" min="0" value="25" class="w-full border border-neutral-300 px-3 py-2 text-sm focus:outline-none focus:border-black" />
+            </div>
+          </div>
+
+          <div>
+            <label for="prodBadge" class="block text-[11px] tracking-[0.12em] uppercase text-neutral-600 mb-1.5">Badge (Optional)</label>
+            <input id="prodBadge" type="text" placeholder="Bestseller / New / Zero White Cast" class="w-full border border-neutral-300 px-3 py-2 text-sm focus:outline-none focus:border-black" />
+          </div>
+
+          <div>
+            <label for="prodImage" class="block text-[11px] tracking-[0.12em] uppercase text-neutral-600 mb-1.5">Image Path or URL</label>
+            <input id="prodImage" type="text" value="product.jpeg" placeholder="product.jpeg or https://..." class="w-full border border-neutral-300 px-3 py-2 text-sm focus:outline-none focus:border-black" />
+          </div>
+
+          <div>
+            <label for="prodDesc" class="block text-[11px] tracking-[0.12em] uppercase text-neutral-600 mb-1.5">Description</label>
+            <textarea id="prodDesc" rows="3" placeholder="Short formulation highlights..." class="w-full border border-neutral-300 px-3 py-2 text-sm focus:outline-none focus:border-black resize-none"></textarea>
+          </div>
+
+          <button id="submitBtn" type="submit" class="w-full bg-black text-white py-3 text-xs tracking-[0.16em] uppercase font-medium hover:bg-neutral-800 transition">
+            Save Product
+          </button>
+        </form>
+
+        <p id="toastMsg" class="hidden mt-3 text-xs text-center bg-neutral-100 border border-neutral-300 py-2 text-black font-medium"></p>
+      </div>
+
+      <!-- LIVE INVENTORY TABLE -->
+      <div class="lg:col-span-8 bg-white border border-neutral-200 overflow-hidden">
+        <div class="px-6 py-4 border-b border-neutral-200 flex items-center justify-between">
+          <h2 class="font-display text-lg font-semibold">Live Storefront Products</h2>
+          <span class="text-[11px] uppercase tracking-[0.14em] text-neutral-500">Synced with index.html</span>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-neutral-200 bg-[#fafafa] text-[10px] tracking-[0.16em] uppercase text-neutral-500">
+                <th class="py-3 px-5">Product</th>
+                <th class="py-3 px-4">Category</th>
+                <th class="py-3 px-4">Price</th>
+                <th class="py-3 px-4">Stock</th>
+                <th class="py-3 px-5 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="productTableBody" class="divide-y divide-neutral-200 text-sm">
+              <!-- Rendered by script below -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== REELS MANAGER ==================== -->
+    <section class="grid lg:grid-cols-12 gap-8 items-start pt-4 border-t border-neutral-200">
+      <div class="lg:col-span-4 bg-white border border-neutral-200 p-6">
+        <h2 class="font-display text-lg font-semibold mb-4">Add Watch &amp; Shop Reel</h2>
+        <form id="reelForm" class="space-y-4">
+          <div>
+            <label for="reelTitle" class="block text-[11px] tracking-[0.12em] uppercase text-neutral-600 mb-1.5">Reel Title *</label>
+            <input id="reelTitle" type="text" required placeholder="e.g. Morning Routine Demo" class="w-full border border-neutral-300 px-3 py-2 text-sm focus:outline-none focus:border-black" />
+          </div>
+          <div>
+            <label for="reelVideoUrl" class="block text-[11px] tracking-[0.12em] uppercase text-neutral-600 mb-1.5">Video URL (.mp4)</label>
+            <input id="reelVideoUrl" type="text" placeholder="reel1.mp4 or https://..." class="w-full border border-neutral-300 px-3 py-2 text-sm focus:outline-none focus:border-black" />
+          </div>
+          <div>
+            <label for="reelProductId" class="block text-[11px] tracking-[0.12em] uppercase text-neutral-600 mb-1.5">Linked Product *</label>
+            <select id="reelProductId" class="w-full border border-neutral-300 px-3 py-2 text-sm bg-white focus:outline-none focus:border-black">
+              <!-- Populated from products -->
+            </select>
+          </div>
+          <button type="submit" class="w-full bg-black text-white py-3 text-xs tracking-[0.16em] uppercase font-medium hover:bg-neutral-800 transition">
+            Add Reel
+          </button>
+        </form>
+      </div>
+
+      <div class="lg:col-span-8 bg-white border border-neutral-200 overflow-hidden">
+        <div class="px-6 py-4 border-b border-neutral-200 flex items-center justify-between">
+          <h2 class="font-display text-lg font-semibold">Live Reels on Storefront</h2>
+          <span class="text-[11px] uppercase tracking-[0.14em] text-neutral-500">Synced with index.html</span>
+        </div>
+        <div id="reelTableList" class="divide-y divide-neutral-200 text-sm"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    (() => {
+      const STORAGE_KEY = "tbf_products";
+
+      const DEFAULT_PRODUCTS = [
+        {
+          id: "tbf-tan-reset-100",
+          name: "Tan Reset & Brightening Face Wash",
+          category: "Cleansers",
+          price: 399,
+          mrp: 499,
+          volume: "100 ml",
+          badge: "Bestseller",
+          stock: 42,
+          image: "product.jpeg",
+          description:
+            "Daily gel cleanser powered by Niacinamide, Kojic Acid, and AHA to gently reduce sun tan, brighten dull skin, and restore clarity. Suitable for all skin types."
+        },
+        {
+          id: "tbf-barrier-serum-30",
+          name: "10% Niacinamide Clarity Serum",
+          category: "Serums",
+          price: 549,
+          mrp: 699,
+          volume: "30 ml",
+          badge: "New",
+          stock: 28,
+          image: "product.jpeg",
+          description:
+            "Lightweight daily serum formulated to minimize visible pores, balance excess oil, and calm post-blemish marks with zero stickiness."
+        },
+        {
+          id: "tbf-hydra-gel-50",
+          name: "Bare Hydration Gel Moisturizer",
+          category: "Moisturizers",
+          price: 479,
+          mrp: 599,
+          volume: "50 g",
+          badge: "Popular",
+          stock: 35,
+          image: "product.jpeg",
+          description:
+            "Oil-free ceramide and hyaluronic gel cream designed for humid Indian climates. Locks in 24-hour hydration with a matte, breathable finish."
+        },
+        {
+          id: "tbf-matte-spf-50",
+          name: "Invisible Matte Fluid SPF 50+",
+          category: "Sunscreen",
+          price: 449,
+          mrp: 549,
+          volume: "50 ml",
+          badge: "Zero White Cast",
+          stock: 19,
+          image: "product.jpeg",
+          description:
+            "Broad-spectrum PA++++ fluid sunscreen that absorbs in seconds, leaves zero white cast, and layers cleanly under daily wear."
+        }
+      ];
+
+      function getProducts() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+          if (Array.isArray(saved)) return saved;
+        } catch (_) {}
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(DEFAULT_PRODUCTS));
+        return [...DEFAULT_PRODUCTS];
+      }
+
+      function saveProducts(list) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      }
+
+      function formatINR(num) {
+        return "₹" + Number(num || 0).toLocaleString("en-IN");
+      }
+
+      const form = document.getElementById("productForm");
+      const editIdEl = document.getElementById("editId");
+      const formTitle = document.getElementById("formTitle");
+      const submitBtn = document.getElementById("submitBtn");
+      const cancelEditBtn = document.getElementById("cancelEditBtn");
+      const toastMsg = document.getElementById("toastMsg");
+      const tableBody = document.getElementById("productTableBody");
+      const kpiSkus = document.getElementById("kpiSkus");
+      const kpiStock = document.getElementById("kpiStock");
+      const resetDemoBtn = document.getElementById("resetDemoBtn");
+
+      function showToast(msg) {
+        toastMsg.textContent = msg;
+        toastMsg.classList.remove("hidden");
+        setTimeout(() => toastMsg.classList.add("hidden"), 2500);
+      }
+
+      function resetForm() {
+        form.reset();
+        editIdEl.value = "";
+        document.getElementById("prodImage").value = "product.jpeg";
+        document.getElementById("prodStock").value = 25;
+        formTitle.textContent = "Add New Product";
+        submitBtn.textContent = "Save Product";
+        cancelEditBtn.classList.add("hidden");
+      }
+
+      function renderTable() {
+        const products = getProducts();
+        kpiSkus.textContent = products.length;
+        kpiStock.textContent = products.reduce((sum, p) => sum + Number(p.stock || 0), 0);
+
+        if (products.length === 0) {
+          tableBody.innerHTML = `
+            <tr>
+              <td colspan="5" class="py-12 text-center text-neutral-500 text-xs uppercase tracking-[0.14em]">
+                No products yet. Add your first SKU on the left.
+              </td>
+            </tr>
+          `;
+          return;
+        }
+
+        tableBody.innerHTML = products
+          .map(
+            (p) => `
+            <tr class="hover:bg-[#fafafa] transition">
+              <td class="py-3.5 px-5">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-12 bg-[#f5f5f5] border border-neutral-200 flex items-center justify-center shrink-0">
+                    <img src="${p.image || "product.jpeg"}" alt="" class="max-h-full object-contain mix-blend-multiply" onerror="this.src='product.jpeg'" />
+                  </div>
+                  <div class="min-w-0">
+                    <p class="font-medium text-xs sm:text-sm truncate">${p.name}</p>
+                    <p class="text-[11px] text-neutral-400">${p.volume || "Standard"}${p.badge ? " · " + p.badge : ""}</p>
+                  </div>
+                </div>
+              </td>
+              <td class="py-3.5 px-4 text-xs text-neutral-600">${p.category || "Skincare"}</td>
+              <td class="py-3.5 px-4 text-xs font-semibold">
+                ${formatINR(p.price)}
+                ${p.mrp && Number(p.mrp) > Number(p.price) ? `<span class="block text-[10px] font-normal text-neutral-400 line-through">${formatINR(p.mrp)}</span>` : ""}
+              </td>
+              <td class="py-3.5 px-4 text-xs">${p.stock ?? 0}</td>
+              <td class="py-3.5 px-5 text-right whitespace-nowrap">
+                <button type="button" data-edit="${p.id}" class="text-[11px] uppercase tracking-[0.12em] font-medium text-black hover:underline mr-3">Edit</button>
+                <button type="button" data-del="${p.id}" class="text-[11px] uppercase tracking-[0.12em] font-medium text-red-600 hover:underline">Delete</button>
+              </td>
+            </tr>
+          `
+          )
+          .join("");
+
+        tableBody.querySelectorAll("[data-edit]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const prod = getProducts().find((x) => x.id === btn.dataset.edit);
+            if (!prod) return;
+            editIdEl.value = prod.id;
+            document.getElementById("prodName").value = prod.name || "";
+            document.getElementById("prodCategory").value = prod.category || "Cleansers";
+            document.getElementById("prodVolume").value = prod.volume || "";
+            document.getElementById("prodPrice").value = prod.price || "";
+            document.getElementById("prodMrp").value = prod.mrp || "";
+            document.getElementById("prodStock").value = prod.stock ?? 0;
+            document.getElementById("prodBadge").value = prod.badge || "";
+            document.getElementById("prodImage").value = prod.image || "product.jpeg";
+            document.getElementById("prodDesc").value = prod.description || "";
+            formTitle.textContent = "Edit Product";
+            submitBtn.textContent = "Update Product";
+            cancelEditBtn.classList.remove("hidden");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          });
+        });
+
+        tableBody.querySelectorAll("[data-del]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const updated = getProducts().filter((x) => x.id !== btn.dataset.del);
+            saveProducts(updated);
+            renderTable();
+            showToast("Product removed from storefront.");
+          });
+        });
+      }
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const products = getProducts();
+        const id = editIdEl.value || "tbf-" + Date.now();
+        const entry = {
+          id,
+          name: document.getElementById("prodName").value.trim(),
+          category: document.getElementById("prodCategory").value,
+          volume: document.getElementById("prodVolume").value.trim(),
+          price: Number(document.getElementById("prodPrice").value),
+          mrp: Number(document.getElementById("prodMrp").value) || null,
+          stock: Number(document.getElementById("prodStock").value) || 0,
+          badge: document.getElementById("prodBadge").value.trim(),
+          image: document.getElementById("prodImage").value.trim() || "product.jpeg",
+          description: document.getElementById("prodDesc").value.trim()
+        };
+
+        const idx = products.findIndex((p) => p.id === id);
+        if (idx >= 0) {
+          products[idx] = entry;
+          showToast("Product updated & synced!");
+        } else {
+          products.unshift(entry);
+          showToast("Product added & live on storefront!");
+        }
+
+        saveProducts(products);
+        renderTable();
+        resetForm();
+      });
+
+      cancelEditBtn.addEventListener("click", resetForm);
+
+      resetDemoBtn.addEventListener("click", () => {
+        saveProducts(DEFAULT_PRODUCTS);
+        renderTable();
+        resetForm();
+        showToast("Demo catalog restored.");
+      });
+
+      renderTable();
+
+      // ==================== REELS MANAGER LOGIC ====================
+      const REELS_KEY = "tbf_reels";
+      const DEFAULT_REELS = [
+        { id: "reel-1", title: "Morning Tan Reset Routine", videoUrl: "", poster: "product.jpeg", productId: "tbf-tan-reset-100" },
+        { id: "reel-2", title: "Niacinamide Pore Clarity", videoUrl: "", poster: "product.jpeg", productId: "tbf-barrier-serum-30" },
+        { id: "reel-3", title: "Lightweight Gel Texture Test", videoUrl: "", poster: "product.jpeg", productId: "tbf-hydra-gel-50" },
+        { id: "reel-4", title: "Zero White Cast SPF Check", videoUrl: "", poster: "product.jpeg", productId: "tbf-matte-spf-50" }
+      ];
+
+      function getReels() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(REELS_KEY));
+          if (Array.isArray(saved)) return saved;
+        } catch (_) {}
+        localStorage.setItem(REELS_KEY, JSON.stringify(DEFAULT_REELS));
+        return [...DEFAULT_REELS];
+      }
+
+      function saveReels(list) {
+        localStorage.setItem(REELS_KEY, JSON.stringify(list));
+      }
+
+      const reelForm = document.getElementById("reelForm");
+      const reelProductSelect = document.getElementById("reelProductId");
+      const reelTableList = document.getElementById("reelTableList");
+
+      function renderReelAdmin() {
+        const products = getProducts();
+        const reels = getReels();
+
+        reelProductSelect.innerHTML = products
+          .map((p) => `<option value="${p.id}">${p.name} (₹${p.price})</option>`)
+          .join("");
+
+        reelTableList.innerHTML = reels
+          .map((r) => {
+            const linked = products.find((p) => p.id === r.productId);
+            return `
+              <div class="px-6 py-4 flex items-center justify-between gap-4">
+                <div class="min-w-0">
+                  <p class="font-medium text-sm truncate">${r.title}</p>
+                  <p class="text-[11px] text-neutral-500 truncate">
+                    Links to: <strong class="text-black">${linked ? linked.name : "Unlinked"}</strong>
+                    ${r.videoUrl ? ` · ${r.videoUrl}` : " · Poster fallback"}
+                  </p>
+                </div>
+                <button type="button" data-del-reel="${r.id}" class="text-[11px] uppercase tracking-[0.12em] font-medium text-red-600 hover:underline shrink-0">
+                  Delete
+                </button>
+              </div>
+            `;
+          })
+          .join("");
+
+        reelTableList.querySelectorAll("[data-del-reel]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            saveReels(getReels().filter((x) => x.id !== btn.dataset.delReel));
+            renderReelAdmin();
+            showToast("Reel removed from storefront.");
+          });
+        });
+      }
+
+      reelForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const list = getReels();
+        list.unshift({
+          id: "reel-" + Date.now(),
+          title: document.getElementById("reelTitle").value.trim(),
+          videoUrl: document.getElementById("reelVideoUrl").value.trim(),
+          poster: "product.jpeg",
+          productId: reelProductSelect.value
+        });
+        saveReels(list);
+        reelForm.reset();
+        renderReelAdmin();
+        showToast("Reel added & live on storefront!");
+      });
+
+      renderReelAdmin();
+
+    })();
+  </script>
+</body>
+</html>
